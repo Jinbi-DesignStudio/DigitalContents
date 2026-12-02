@@ -1,0 +1,271 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>smart ai mirror — 동묘</title><style>/* style.css */
+@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-Thin.woff2) format('woff2');font-weight:100;font-display:swap}@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-ExtraLight.woff2) format('woff2');font-weight:200;font-display:swap}@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-Light.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-Regular.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-Medium.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:Pretendard;src:local('Pretendard Variable'),local('Pretendard'),url(../assets/fonts/Pretendard-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--pt:#A2BA75;--tx:#3D2E21;--sub:#F7EDE1;--nav:#667DAD;--tan:#C9A98A}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}html.rm{scroll-behavior:auto}
+body{font:200 16px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--tx);background:#fff}
+h2,h3{font-weight:600}
+#intro{position:fixed;inset:0;z-index:99;background:#fff;display:grid;place-items:center;}
+#pbar{width:min(46vw,320px);aspect-ratio:16/5;will-change:transform;transition:transform .55s cubic-bezier(.85,0,.95,.45)}#pbar i{display:block;height:100%;background:var(--sub);transform:scaleX(0);transform-origin:0 50%}
+#pct{position:absolute;left:32px;bottom:16px;font:100 clamp(80px,12vw,180px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:var(--tx)}
+#intro{overflow:hidden}#intro.out{opacity:0;transition:opacity .5s ease}#intro.go #pct{opacity:0}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:22px 40px;mix-blend-mode:normal}
+.brand img{height:22px;display:block}
+nav a{margin-left:36px;color:var(--nav);text-decoration:none;font-weight:300;font-size:14px;background:linear-gradient(var(--nav),var(--nav)) 0 100%/0 1px no-repeat;transition:background-size .4s}nav a:hover{background-size:100% 1px}
+#hero{padding:90px 32px 40px;text-align:center}.stage{position:relative;will-change:transform,clip-path;height:82vh;border-radius:48px;overflow:hidden;background:var(--sub)}
+.lead{margin-top:36px;font-size:32px;font-weight:300}.hint{display:block;margin-top:14px;font-size:14px;font-weight:100}
+#statement{min-height:140vh;padding:30vh 6vw 0}#stm{font-size:clamp(40px,7vw,104px);line-height:1.15;font-weight:700;max-width:12em}
+.ln{display:block;margin-bottom:.4em}.w{opacity:.14;transition:opacity .3s}.w.on{opacity:1}
+#persona{background:var(--sub);padding:14vh 6vw}.pwrap{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:center;max-width:1200px;margin:auto}
+.char{display:grid;place-items:center}.cfloat{animation:fl 3.6s ease-in-out infinite}.cfloat>div{transition:transform .25s}
+.cframe{position:relative;width:min(340px,72vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff}
+.cframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.85);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}.cframe img.on{opacity:1;transform:none}
+.cframe.boing{animation:boing .65s}@keyframes boing{0%{transform:scale(1)}18%{transform:scale(1.3,.7) rotate(-3deg)}38%{transform:scale(.78,1.28) rotate(3deg)}58%{transform:scale(1.12,.9)}78%{transform:scale(.97,1.04)}100%{transform:scale(1)}}@keyframes fl{50%{translate:0 -22px;rotate:2deg}}
+.bubble{position:relative;background:#fff;border-radius:80px;padding:64px 56px;min-height:220px;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px var(--pt)}
+.bubble p{font:300 28px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;line-height:1.5;transition:opacity .3s,transform .3s}.bubble p.sw{opacity:0;transform:translateY(8px)}
+.bubble u{position:absolute;left:-14px;bottom:-14px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pt)}.bubble u+u{left:-44px;bottom:-40px;width:16px;height:16px}
+.bar{display:flex;gap:8px;margin-top:34px;cursor:pointer}.bar i{flex:1;height:4px;background:#e5d6c3;border-radius:2px;transition:background .4s}.bar i.on{background:var(--pt)}
+#features{padding:24vh 4vw}.cards{display:flex;justify-content:center;align-items:center;gap:2vw;min-height:36vw}
+.card{position:relative;width:30vw;aspect-ratio:4/3;overflow:hidden;transition:width .6s cubic-bezier(.2,.7,.2,1),translate 1.3s cubic-bezier(.2,.7,.2,1),rotate 1.3s cubic-bezier(.2,.7,.2,1),opacity 1.1s;background:var(--sub);opacity:0;translate:0 140px;rotate:var(--r,-6deg)}.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.card:hover{width:42vw}.card:hover img{transform:scale(1.04)}
+.cap{position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(transparent,rgba(61,46,33,.88));color:#fff;opacity:0;transform:translateY(40px);transition:.5s .1s}.card:hover .cap{opacity:1;transform:none}
+.cap h3{font-size:20px;margin-bottom:6px}.cap p{font-size:14px;font-weight:200}
+#model{height:380vh;background:var(--tx)}.sticky{position:sticky;top:0;height:100vh;overflow:hidden}#gl{width:100%;height:100%;display:block;cursor:grab}
+.det{position:absolute;right:5vw;top:14vh;width:24vw;display:grid;gap:16px;pointer-events:none}.det img{width:100%;aspect-ratio:1/1;object-fit:cover;opacity:0;transform:translateX(60px);transition:opacity .9s,transform .9s}.det.on img{opacity:1;transform:none}.det img+img{transition-delay:.25s}
+@media(max-width:800px){.pwrap{grid-template-columns:1fr}.cards{flex-direction:column;height:auto}.card,.card:hover{width:70vw}.cap{opacity:1;transform:none}.det{width:36vw}#specs dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#specs{background:var(--sub);padding:22vh 6vw 20vh}#specs h2{font-size:48px}.sd{font-size:16px;font-weight:200;margin:8px 0 12vh}
+#specs dl{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}#specs dl div{border-top:1px solid rgba(61,46,33,.3);padding:28px 0 56px;opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}#specs dl div.on{opacity:1;transform:none}
+#specs dt{font-size:14px;font-weight:100;color:var(--nav)}#specs dd{font-size:32px;font-weight:300;margin-top:6px}
+.mtxt{position:absolute;left:5vw;top:50%;width:30vw;color:var(--sub);transform:translateY(-50%)}.mtxt>*{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}.mtxt.on>*{opacity:1;transform:none;filter:none}.mtxt>:nth-child(2){transition-delay:.15s}.mtxt>:nth-child(3){transition-delay:.3s}
+.mtxt h2{font-size:48px;line-height:1.15;margin-bottom:28px}.m1{font-size:32px;font-weight:300;line-height:1.35;margin-bottom:18px}.m2{font-size:16px;font-weight:200;opacity:.85}
+@media(max-width:800px){.mtxt{top:auto;bottom:8vh;width:90vw;transform:none}.mtxt h2{font-size:32px}.m1{font-size:20px}}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}.rv.on{opacity:1;transform:none;filter:none}.hint.rv{transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){.rv,.mtxt>*{opacity:1;transform:none;filter:none}}
+@font-face{font-family:Jua;src:local('Jua'),local('BM JUA'),local('Jua-Regular')}
+.tri{position:absolute;right:46px;bottom:26px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:21px solid var(--pt);animation:bn 1s ease-in-out infinite}@keyframes bn{50%{translate:0 9px}}.bubble{cursor:pointer}
+#pw{padding-top:6vh}.plabel{margin:0;padding:0 6vw 18px;text-align:right;font-size:32px;font-weight:600;letter-spacing:.08em}
+.sec{opacity:0;transform:translateY(140px) scale(.95);transition:opacity 1.5s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}.sec.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.sec{opacity:1;transform:none}}
+.cards.on .card{opacity:1;translate:none;rotate:0deg}.card:nth-child(1){--r:-7deg}.card:nth-child(2){--r:5deg;transition-delay:0s,.15s,.15s,.15s}.card:nth-child(3){--r:-4deg;transition-delay:0s,.3s,.3s,.3s}
+.cap h3{display:flex;align-items:center}.cap h3::before{content:'→';width:0;overflow:hidden;opacity:0;transition:width .45s cubic-bezier(.2,.7,.2,1),opacity .45s}.card:hover .cap h3::before{width:1.3em;opacity:1}
+.ml{display:block;overflow:hidden;padding-bottom:.14em}.ml>i{display:block;font-style:normal;transform:translateY(115%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}.on.ml-split .ml>i{transform:none}
+@media(prefers-reduced-motion:reduce){.card{opacity:1;translate:none;rotate:0deg}.ml>i{transform:none}}
+
+/* motion pack */
+.ml.ch>i{transform:none}.ml.ch .c{display:inline-block;white-space:pre;transform:translateY(115%);transition:transform 1s cubic-bezier(.2,.7,.2,1) calc(var(--i)*32ms)}.on.ml-split .ml.ch .c{transform:none}
+.card img{filter:blur(16px);scale:1.12;transition:transform .8s,filter 1.4s ease .2s,scale 1.6s cubic-bezier(.2,.7,.2,1) .2s}.cards.on .card img{filter:none;scale:1}
+.det img{filter:blur(14px)}.det.on img{filter:none;transition:opacity .9s,transform .9s,filter 1.4s}
+nav a{position:relative;display:inline-block;overflow:hidden;background:none!important;line-height:1.5}nav a b{display:inline-block;font-weight:inherit;transition:transform .55s cubic-bezier(.2,.7,.2,1) calc(var(--i)*22ms)}
+nav a b::after{content:attr(data-c);position:absolute;left:0;top:100%}nav a:hover b{transform:translateY(-100%)}
+.marks{display:flex;justify-content:space-between;padding:10px 4vw 0;font-size:14px;font-weight:200;color:var(--tx)}.marks i{font-style:normal}
+#sbar{position:fixed;right:14px;top:20px;bottom:20px;width:2px;background:rgba(61,46,33,.14);z-index:30;mix-blend-mode:difference;pointer-events:none}#sbar i{display:block;width:100%;background:#fff;will-change:transform}
+@media(max-width:800px){#sbar{display:none}}
+@media(prefers-reduced-motion:reduce){.ml.ch .c{transform:none}.card img{filter:none;scale:1}.det img{filter:none}}
+
+/* motion layer 2 */
+html.has-cur,html.has-cur *{cursor:none!important}
+#cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:difference}#cur.on{opacity:1}
+#cur .ring{position:absolute;left:0;top:0;width:34px;height:34px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;will-change:transform;transition:width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1)}
+#cur .ring span{font:400 12px/1 Pretendard,sans-serif;letter-spacing:.04em;color:#fff;opacity:0;transition:opacity .3s;white-space:nowrap}#cur .ring span:not(:empty){opacity:1}
+#cur .dot{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#fff;will-change:transform}
+.stage{transform-origin:50% 0;will-change:transform,border-radius}
+#stm .ln{will-change:translate}#stm{transform-origin:0 50%;will-change:transform}
+.det img{will-change:translate}
+#cur .dot{transition:opacity .25s}#cur.lbl .dot{opacity:0}
+
+/* card caption: simple soft fade-in */
+.cap h3::before{display:none}
+.cap{transform:translateY(14px);transition:opacity 1s ease .15s,transform 1s cubic-bezier(.2,.7,.2,1) .15s}.card:hover .cap{transform:none}
+
+/* all text: plain soft fade-in */
+.ml{overflow:visible;padding-bottom:0}
+.ml>i,.ml.ch>i{transform:translateY(16px);opacity:0;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.on.ml-split .ml>i{transform:none;opacity:1}
+.sd.ml-split{transition-delay:.15s}.sd.ml-split .ml>i{transition-delay:.15s}
+#specs dt,#specs dd{opacity:1}
+@media(prefers-reduced-motion:reduce){.ml>i{opacity:1;transform:none}}
+
+
+/* 모바일 헤더 — 메뉴가 한 줄로 가로 스크롤 되도록 (메뉴가 본문 위로 겹치던 문제 정리) */
+@media(max-width:800px){header{padding:14px 20px;gap:16px;align-items:center}nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}nav a{margin-left:0;font-size:12px;white-space:nowrap;flex:none}}
+</style></head><body>
+<div id="intro"><div id="pbar"><i></i></div><div id="pct">000</div></div>
+<header><a href="../index.html" class="brand" title="TEAM 06 조 소개 페이지로 이동" aria-label="TEAM 06 · 2030 동묘시장 조 소개 페이지"><img src="assets/logo.png" alt="DONGMYO"></a><nav><a href="#hero">NATURE TECH</a><a href="#features">PRODUCT</a><a href="#model">ABOUT</a><a href="#specs">CONTACT</a><a href="#related">RELATED</a><a href="../index.html#products">TEAM 06</a></nav></header>
+<main id="top">
+<section id="hero"><div class="stage"></div><p class="lead rv" data-hero>smart ai mirror은 사용자의 편의를 최우선으로 합니다</p><span class="hint rv" data-hero>Scroll to Explore</span></section>
+<section id="statement"><h2 id="stm"><span class="ln">혼잡한 시장 속에서,</span><span class="ln">사용자의 착의를 돕습니다.</span></h2></section>
+<div id="pw" class="sec"><h3 class="plabel ml-split">persona</h3><section id="persona"><div class="pwrap"><div class="char"><div class="cfloat"><div><div class="cframe" id="cframe"><img class="on" src="assets/char_surprised.png" alt=""><img src="assets/char_default.png" alt=""><img src="assets/char_troubled.png" alt=""></div></div></div></div>
+<div class="bubble-col"><div class="bubble" id="bubble"><p id="btxt"></p><b class="tri"></b><u></u><u></u></div></div></div></section></div>
+<section id="features"><div class="cards">
+<article class="card"><img src="assets/use1_43.jpg" alt=""><div class="cap"><h3>사용자 자동 인식 및 실행</h3><p>거울 앞에 서면 별도의 조작 없이 사용자를 인식하고 시스템이 실행됩니다.</p></div></article>
+<article class="card"><img src="assets/use2_43.jpg" alt=""><div class="cap"><h3>의류·체형 분석 및 AI 착의</h3><p>옷을 렌즈에 비추면 AI가 의류와 체형을 분석해, 갈아입지 않아도 착용 모습을 실시간으로 보여줍니다.</p></div></article>
+</div></section>
+<section id="model"><div class="sticky"><canvas id="gl"></canvas>
+<div class="mtxt"><h2>smart ai mirror</h2><p class="m1">입지 않아도, 입은 모습을 거울이 보여줍니다</p><p class="m2">딥페이크 기술로 시장 한복판에서도 착의 서비스를 제공합니다.</p></div>
+<div class="det"><img src="assets/detail1_sq.jpg" alt=""><img src="assets/detail2_sq.jpg" alt=""></div>
+</div></section>
+<section id="specs"><h2 class="ml-split">제품 주요 사양 및 소재</h2><p class="sd ml-split">smart ai mirror의 크기와 소재, 컬러, 핵심 기술을 소개합니다.</p><dl><div><dt>크기 및 무게</dt><dd>2m · 7kg</dd></div><div><dt>주요 소재</dt><dd>금속 재질</dd></div><div><dt>컬러</dt><dd>리넨 베이지</dd></div><div><dt>핵심 기술</dt><dd>딥페이크 합성 기술</dd></div></dl></section>
+<section id="related" data-team-related data-current="1"></section>
+</main><script src="assets/mirror.glb.js"></script><script>/* app.js */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+/* 1. INTRO */
+(()=>{const pct=$('#pct'),pb=$('#pbar'),bar=$('#pbar i'),it=$('#intro'),t0=performance.now(),dur=2800;document.body.style.overflow='hidden';
+(function f(n){const p=clamp((n-t0)/dur);pct.textContent=String(Math.round(p*100)).padStart(3,'0');bar.style.transform=`scaleX(${p})`;
+if(p<1)return requestAnimationFrame(f);
+setTimeout(()=>{const r=pb.getBoundingClientRect();it.classList.add('go');pb.style.transform=`scale(${Math.max(innerWidth/r.width,innerHeight/r.height)*1.15})`;
+setTimeout(()=>{it.classList.add('out');window.kick&&window.kick();setTimeout(()=>$$('[data-hero]').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),i*150)),150);setTimeout(()=>{it.remove();document.body.style.overflow=''},550)},600)},150)})(t0);})();
+/* 3. STATEMENT words */
+const stm=$('#stm');$$('.ln').forEach(l=>{l.innerHTML=l.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')});const words=$$('.w');
+/* 4. PERSONA bubble */
+(()=>{const T=['동묘시장은 사람이 너무 많고 번잡해서 탈의가 쉽지 않아~','난 단골 손님이니, 그에 걸맞는 서비스를 받고싶어!','옷을 직접 벗는건 불안해'],p=$('#btxt'),fr=$('#cframe'),im=$$('#cframe img');let k=0,busy=0;
+const next=()=>{if(busy)return;busy=1;k=(k+1)%T.length;fr.classList.remove('boing');void fr.offsetWidth;fr.classList.add('boing');p.classList.add('sw');
+setTimeout(()=>{im.forEach((e,i)=>e.classList.toggle('on',i===[0,1,2][k]));p.textContent=T[k];p.classList.remove('sw')},170);setTimeout(()=>busy=0,450)};
+p.textContent=T[0];$('#bubble').onclick=next;fr.onclick=next;
+addEventListener('pointermove',e=>{$('.cfloat>div').style.transform=`translate(${(e.clientX/innerWidth-.5)*20}px,${(e.clientY/innerHeight-.5)*12}px)`})})();
+/* 6. GLB viewer (dependency-free WebGL2) */
+let ms=2.6;const model=$('#model'),det=$('.det');
+addEventListener('scroll',()=>{const vh=innerHeight,r=$('#statement').getBoundingClientRect(),p=clamp((vh*.8-r.top)/(r.height*.75));words.forEach((w,i)=>w.classList.toggle('on',i/words.length<p*1.1));
+const mr=model.getBoundingClientRect(),q=clamp(-mr.top/(mr.height-vh));ms=2.6-1.6*ease(clamp(q/.35));det.classList.toggle('on',q>.4);$('.mtxt').classList.toggle('on',q>.3)},{passive:true});
+(async()=>{const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:true});if(!gl||!window.MIRROR_GLB)return;
+/* [size] 모델 데이터가 gzip으로 무손실 압축돼 있으면 풀어서 씀 (풀면 원본과 동일) */
+let bytes=Uint8Array.from(atob(window.MIRROR_GLB),c=>c.charCodeAt(0));if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const buf=bytes.buffer,dv=new DataView(buf),jl=dv.getUint32(12,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bin=buf.slice(28+jl);
+const TA={5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
+const acc=i=>{const a=J.accessors[i],v=J.bufferViews[a.bufferView];return new TA[a.componentType](bin,(v.byteOffset||0)+(a.byteOffset||0),a.count*NC[a.type])};
+const mul=(a,b)=>{const o=new Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+const local=n=>{if(n.matrix)return n.matrix;const t=n.translation||[0,0,0],q=n.rotation||[0,0,0,1],s=n.scale||[1,1,1],[X,Y,Z,W]=q;
+return[(1-2*(Y*Y+Z*Z))*s[0],2*(X*Y+Z*W)*s[0],2*(X*Z-Y*W)*s[0],0,2*(X*Y-Z*W)*s[1],(1-2*(X*X+Z*Z))*s[1],2*(Y*Z+X*W)*s[1],0,2*(X*Z+Y*W)*s[2],2*(Y*Z-X*W)*s[2],(1-2*(X*X+Y*Y))*s[2],0,t[0],t[1],t[2],1]};
+const prims=[];const walk=(i,pm)=>{const n=J.nodes[i],m=mul(pm,local(n));if(n.mesh!=null)J.meshes[n.mesh].primitives.forEach(p=>prims.push({p,m}));(n.children||[]).forEach(c=>walk(c,m))};
+const I4=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];(J.scenes[J.scene||0].nodes).forEach(n=>walk(n,I4));
+const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+const draws=await Promise.all(prims.map(async({p,m})=>{const P=acc(p.attributes.POSITION).slice(),N=p.attributes.NORMAL!=null?acc(p.attributes.NORMAL).slice():new Float32Array(P.length),U=p.attributes.TEXCOORD_0!=null?acc(p.attributes.TEXCOORD_0):new Float32Array(P.length/3*2);
+for(let i=0;i<P.length;i+=3){const x=P[i],y=P[i+1],z=P[i+2];P[i]=m[0]*x+m[4]*y+m[8]*z+m[12];P[i+1]=m[1]*x+m[5]*y+m[9]*z+m[13];P[i+2]=m[2]*x+m[6]*y+m[10]*z+m[14];
+const a=N[i],b=N[i+1],c=N[i+2];N[i]=m[0]*a+m[4]*b+m[8]*c;N[i+1]=m[1]*a+m[5]*b+m[9]*c;N[i+2]=m[2]*a+m[6]*b+m[10]*c;for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],P[i+k]);mx[k]=Math.max(mx[k],P[i+k])}}
+const mat=J.materials?.[p.material]?.pbrMetallicRoughness||{},col=mat.baseColorFactor||[1,1,1,1];let tex=null;
+const ti=mat.baseColorTexture?.index;if(ti!=null){const im=J.images[J.textures[ti].source],v=J.bufferViews[im.bufferView],bm=await createImageBitmap(new Blob([new Uint8Array(bin,v.byteOffset||0,v.byteLength)],{type:im.mimeType}));
+tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bm);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);[[P,3],[N,3],[U,2]].forEach(([d,s],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,0,0)});
+const ia=p.indices!=null?acc(p.indices):null;if(ia){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ia,gl.STATIC_DRAW)}
+return{vao,tex,col,n:ia?ia.length:P.length/3,it:ia instanceof Uint32Array?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,idx:!!ia}}));
+const ctr=mn.map((v,i)=>(v+mx[i])/2),k=2/Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]);
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 u;uniform mat4 M,V;uniform mat3 R;out vec3 vn;out vec2 vu;void main(){vn=R*n;vu=u;gl_Position=V*M*vec4(p,1);}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision mediump float;in vec3 vn;in vec2 vu;uniform sampler2D t;uniform vec4 c;uniform float ht;out vec4 o;void main(){vec3 N=normalize(vn);vec4 b=c*(ht>.5?texture(t,vu):vec4(1));vec3 L=normalize(vec3(.5,.8,.7));
+float d=max(dot(N,L),0.),h=.55+.45*N.y,s=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),28.)*.45,r=pow(1.-abs(N.z),2.)*.22;o=vec4(b.rgb*(h*.8+d*.6)+s+r*vec3(1,.92,.8),1);}`));
+gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);const U=n=>gl.getUniformLocation(pr,n);
+let ry=.5,rx=.08,drag=0,lx,ly;cv.onpointerdown=e=>{drag=1;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+cv.onpointerup=()=>{drag=0;cv.style.cursor='grab'};cv.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-lx)*.01;rx=clamp(rx+(e.clientY-ly)*.006,-.6,.6);lx=e.clientX;ly=e.clientY};
+/* [perf] 화면 밖에서는 그리기 멈춤 · 돌아오면 같은 각도에서 이어서 */
+let glVis=true,glRun=true;
+const draw=function draw(){if(!glVis){glRun=false;return}const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d|0){cv.width=w*d;cv.height=h*d}gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+if(!drag)ry+=.006;const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),s=k*ms*1.05;
+const Rm=mul([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1],[1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1]);
+const Mm=mul(Rm,[s,0,0,0,0,s,0,0,0,0,s,0,-ctr[0]*s,-ctr[1]*s,-ctr[2]*s,1]);Mm[14]-=6;
+const f=1/Math.tan(.31),a=w/h,zn=.1,zf=50,V=[f/a,0,0,0,0,f,0,0,0,0,(zf+zn)/(zn-zf),-1,0,0,2*zf*zn/(zn-zf),0];
+gl.uniformMatrix4fv(U('M'),false,Mm);gl.uniformMatrix4fv(U('V'),false,V);gl.uniformMatrix3fv(U('R'),false,[Rm[0],Rm[1],Rm[2],Rm[4],Rm[5],Rm[6],Rm[8],Rm[9],Rm[10]]);
+draws.forEach(o=>{gl.uniform4fv(U('c'),o.col);gl.uniform1f(U('ht'),o.tex?1:0);if(o.tex)gl.bindTexture(gl.TEXTURE_2D,o.tex);gl.bindVertexArray(o.vao);o.idx?gl.drawElements(gl.TRIANGLES,o.n,o.it,0):gl.drawArrays(gl.TRIANGLES,0,o.n)});
+requestAnimationFrame(draw)};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{glVis=es[0].isIntersecting;if(glVis&&!glRun){glRun=true;requestAnimationFrame(draw)}}).observe(cv);
+draw();})();
+
+const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.3});$$('#specs dl div').forEach((d,i)=>{d.style.transitionDelay=i*.15+'s';io.observe(d)});
+
+const rio=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.25});$$('.ml-split').forEach(e=>e.innerHTML=`<span class="ml"><i>${e.innerHTML}</i></span>`);$$('.rv:not([data-hero]),.ml-split,.cards').forEach(e=>rio.observe(e));
+const sio2=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -14% 0px'});$$('.sec').forEach(e=>sio2.observe(e));
+
+/* elastic wobble + hero collapse on scroll velocity (inspired by reference video) */
+(()=>{const st=$('#hero .stage'),cards=$$('.card');let ly=scrollY,v=0;window.kick=()=>v=34;
+const cl=(a,lo=16,hi=110)=>Math.min(hi,Math.max(lo,a));
+(function f(){const y=scrollY;v=v*.9+(y-ly)*.35;ly=y;
+const p=clamp(y/(innerHeight*.8)),r=`${cl(48+v*1.5)}px ${cl(48-v*1.5)}px ${cl(48+v*1.5)}px ${cl(48-v*1.5)}px`;
+st.style.transform=`skewY(${clamp(v*.06,-4,4)}deg)`;st.style.borderRadius=r;st.style.clipPath=`inset(0 0 ${p*62}% 0 round ${r})`;
+cards.forEach(c=>c.style.transform=`skewY(${clamp(v*.05,-3,3)}deg)`);requestAnimationFrame(f)})();})();
+
+</script><script>/* motion.js */
+/* Extra motion pack (no external libraries). Inspired by the reference reel. */
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+
+/* 2. Scramble decode */
+const G='ㄱㄴㅁㅅㅇㅈㅎabcdefghkmnrstuvxz+/<>_#%01';
+function scramble(el,dur=650){if(RM)return;const t=el.dataset.t||(el.dataset.t=el.textContent);const n=t.length,t0=performance.now();el._s=t0;
+(function f(now){if(el._s!==t0)return;const p=clamp((now-t0)/dur,0,1),k=Math.floor(p*n);
+el.textContent=[...t].map((c,i)=>i<k||c===' '?c:G[Math.random()*G.length|0]).join('');if(p<1)requestAnimationFrame(f);else el.textContent=t})(t0)}
+
+/* 3. Blur-to-sharp images are handled in CSS; nav letter roll */
+$$('nav a').forEach(a=>{const t=a.textContent;a.setAttribute('aria-label',t);a.innerHTML=[...t].map((c,i)=>`<b style="--i:${i}" data-c="${c===' '?' ':c}">${c===' '?' ':c}</b>`).join('')});
+
+/* 4. Hero crosshair marks */
+const st=$('#hero .stage');if(st){const m=document.createElement('div');m.className='marks';m.innerHTML='<i>+</i><i>+</i><i>+</i><i>+</i><i>+</i>';st.after(m)}
+
+/* 5. Scroll indicator */
+const ind=document.createElement('div');ind.id='sbar';ind.innerHTML='<i></i>';document.body.appendChild(ind);const th=ind.firstChild;
+
+/* 6. Inertial smooth scroll (drives the real scroll position, so sticky/scroll listeners keep working) */
+let cur=scrollY,tgt=scrollY,run=false;
+const max=()=>document.documentElement.scrollHeight-innerHeight,locked=()=>document.body.style.overflow==='hidden';
+function loop(){cur+=(tgt-cur)*.085;if(Math.abs(tgt-cur)<.3){cur=tgt;run=false}scrollTo(0,cur);if(run)requestAnimationFrame(loop)}
+function go(y){tgt=clamp(y,0,max());if(!run){cur=scrollY;run=true;requestAnimationFrame(loop)}}
+if(!RM){document.documentElement.style.scrollBehavior='auto';
+addEventListener('wheel',e=>{if(locked()||e.ctrlKey)return;e.preventDefault();go((run?tgt:scrollY)+e.deltaY*(e.deltaMode===1?32:1))},{passive:false});
+addEventListener('keydown',e=>{if(locked())return;const k={ArrowDown:90,ArrowUp:-90,PageDown:innerHeight*.9,PageUp:-innerHeight*.9,' ':e.shiftKey?-innerHeight*.9:innerHeight*.9}[e.key];if(k!=null){e.preventDefault();go((run?tgt:scrollY)+k)}});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();go(a.getAttribute('href')==='#top'?0:el.getBoundingClientRect().top+scrollY)}));
+addEventListener('scroll',()=>{if(!run){cur=tgt=scrollY}},{passive:true})}
+/* [perf] 스크롤·크기 변화가 있을 때만 갱신 */
+const ind_=()=>{const m=max();th.style.height=Math.max(40,innerHeight*innerHeight/(m+innerHeight))+'px';th.style.transform=`translateY(${m>0?scrollY/m*(innerHeight-parseFloat(th.style.height)-40):0}px)`;};let indQ=0;const indK=()=>{if(!indQ)indQ=requestAnimationFrame(()=>{indQ=0;ind_()})};addEventListener('scroll',indK,{passive:true});addEventListener('resize',indK);if('ResizeObserver' in window){const ro=new ResizeObserver(indK);ro.observe(document.documentElement);ro.observe(document.body)}ind_();
+})();
+
+</script><script>/* motion2.js */
+/* Motion layer 2: cursor, magnetic nav, scrubbed hero/statement, velocity skew, depth parallax. No libraries. */
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(RM)return;
+
+/* 1. Cursor: dot + trailing ring that grows and carries a label over interactive targets */
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false,down=false,ringS=1,label='';
+let cur,ring,lab,dot;
+if(FINE){
+  cur=document.createElement('div');cur.id='cur';cur.innerHTML='<i class="ring"><span></span></i><i class="dot"></i>';document.body.appendChild(cur);
+  ring=cur.querySelector('.ring');lab=ring.firstChild;dot=cur.querySelector('.dot');document.documentElement.classList.add('has-cur');
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!shown){shown=true;rx=mx;ry=my;cur.classList.add('on')}
+    const t=e.target.closest&&e.target.closest('[data-cur],a,.bubble,.cframe,#gl,.card');let s=1,l='';
+    if(t){if(t.matches('a')){s=1.9}else if(t.matches('.bubble,.cframe')){s=3;l='click'}else if(t.matches('#gl')){s=3;l='drag'}else if(t.matches('.card')){s=2.2}}
+    ringS=s;if(l!==label){label=l;lab.textContent=l;cur.classList.toggle('lbl',!!l)}},{passive:true});
+  addEventListener('pointerdown',()=>down=true);addEventListener('pointerup',()=>down=false);
+  document.addEventListener('pointerleave',()=>{shown=false;cur.classList.remove('on')});
+}
+
+/* 2. Magnetic pull for nav + brand */
+const mags=$$('nav a,.brand').map(el=>({el,x:0,y:0,tx:0,ty:0}));
+addEventListener('pointermove',e=>{if(!FINE)return;mags.forEach(m=>{const r=m.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),R=90;
+  if(d<R){m.tx=dx*.32;m.ty=dy*.45}else{m.tx=m.ty=0}})},{passive:true});
+
+/* 3. Scroll-linked scenes */
+const stage=$('#hero .stage'),marks=$('.marks'),lns=$$('#stm .ln'),stm=$('#stm'),stmSec=$('#statement'),model=$('#model'),det=$$('.det img'),pw=$('#pw');
+let lastY=scrollY,vel=0,skew=0;
+function frame(){
+  const vh=innerHeight,y=scrollY;
+  /* cursor */
+  if(FINE&&cur){rx=lerp(rx,mx,.16);ry=lerp(ry,my,.16);
+    const sz=34*(down?ringS*.82:ringS);ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;ring.style.width=ring.style.height=sz+'px';dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`}
+  /* magnetic */
+  mags.forEach(m=>{m.x=lerp(m.x,m.tx,.14);m.y=lerp(m.y,m.ty,.14);m.el.style.transform=Math.abs(m.x)+Math.abs(m.y)<.02?'':`translate(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px)`});
+  /* hero: stage recedes into a rounder, smaller card as you leave it */
+  if(stage){const p=clamp(y/(vh*.9));stage.style.transform=`translateY(${p*6}vh) scale(${1-p*.12})`;stage.style.borderRadius=`${48+p*90}px`;if(marks)marks.style.opacity=1-p*1.4}
+  /* statement: two lines slide in opposite directions, skew follows scroll velocity */
+  if(stmSec){const r=stmSec.getBoundingClientRect(),p=clamp((vh-r.top)/(vh+r.height));
+    lns.forEach((l,i)=>l.style.translate=`${(i?1:-1)*(p-.5)*8}vw 0`)}
+  vel=lerp(vel,y-lastY,.12);lastY=y;skew=lerp(skew,clamp(vel*-.09,-4,4),.2);if(stm)stm.style.transform=`skewY(${skew.toFixed(3)}deg)`;
+  /* model: detail photos drift at different depths */
+  if(model){const mr=model.getBoundingClientRect(),q=clamp(-mr.top/(mr.height-vh));det.forEach((im,i)=>im.style.translate=`0 ${((q-.5)*-(60+i*30)).toFixed(1)}px`)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+
+</script><script src="../assets/js/team-related.js"></script></body></html>
